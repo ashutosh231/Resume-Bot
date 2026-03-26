@@ -2,6 +2,12 @@ import TelegramBot from "node-telegram-bot-api";
 import axios from "axios";
 import dotenv from "dotenv";
 import { getDocumentProxy, extractText } from "unpdf";
+import http from "http";
+
+// ─── Health-check server (required by Render free Web Service) ────────────────
+// Render expects an open port — this tiny server satisfies that requirement
+http.createServer((_, res) => res.end("Bot is alive!"))
+  .listen(process.env.PORT || 3000);
 
 dotenv.config();
 
